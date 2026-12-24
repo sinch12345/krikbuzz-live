@@ -27,6 +27,11 @@ export function attachWebSocket(server: Server) {
     }
   });
 
+    events.on("leaderboard", (leaderboard) => {
+    const message = JSON.stringify({ type: "leaderboard", leaderboard });
+    for (const c of clients) send(c.ws, message);
+  });
+
   wss.on("connection", async (ws, req) => {
     const url = new URL(req.url!, "http://localhost");
     if (url.searchParams.get("matchId") !== MATCH_ID) {

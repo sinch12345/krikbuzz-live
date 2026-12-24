@@ -4,7 +4,7 @@ import { scorecard, type Ball } from "./scorecard.js";
 
 export const MATCH_ID = "demo";
 export const events = new EventEmitter();
-const MAX_OVERS = 20;
+export const MAX_OVERS = 20;
 const INTERVAL_MS = 2500;
 
 export const TEAMS = [
@@ -99,7 +99,7 @@ async function bowl(): Promise<Ball> {
   const newGame = current.length > 0 && current[0].game !== b.game;
   if (newGame) current = [];
   current.push(b);
-  events.emit("ball", b); // Step 4 listens to this
+  events.emit("ball", b, current); // Step 4 listens to this
   if (newGame) {
     await db.query("DELETE FROM balls WHERE match_id = $1 AND game < $2", [MATCH_ID, b.game - 2]);
   }
@@ -120,4 +120,10 @@ export function startSimulator() {
     setTimeout(loop, Math.max(0, INTERVAL_MS - (Date.now() - start)));
   };
   loop();
+}
+
+export function withMatch<T>(fn: (balls: Ball[]) => Promise<T>): Promise<T> {
+  const result = queue.then(async () => fn((current ??= await currentGameBalls())));
+  queue = result.catch(() => {});
+  return result;
 }

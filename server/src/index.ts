@@ -4,6 +4,7 @@ import { authRouter, requireAuth } from "./auth.js";
 import { matchRouter } from "./matches.js";
 import { startSimulator } from "./simulator.js";
 import { attachWebSocket } from "./ws.js";
+import "./predictions.js";
 
 const app = express();
 app.use(express.json());

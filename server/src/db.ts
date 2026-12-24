@@ -32,4 +32,17 @@ export async function initDb() {
       PRIMARY KEY (match_id, seq)
     )
   `);
+
+    await db.query(`
+    CREATE TABLE IF NOT EXISTS predictions (
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      match_id TEXT NOT NULL,
+      game INTEGER NOT NULL,
+      innings INTEGER NOT NULL,
+      over_no INTEGER NOT NULL,
+      bucket TEXT NOT NULL,
+      points INTEGER,
+      UNIQUE (user_id, match_id, game, innings, over_no)
+    )
+  `);
 }
