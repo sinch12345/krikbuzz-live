@@ -5,6 +5,9 @@ import { matchRouter } from "./matches.js";
 import { startSimulator } from "./simulator.js";
 import { attachWebSocket } from "./ws.js";
 import "./predictions.js";
+import "./commentary.js";
+import "./chat.js";
+import "./ask.js";
 
 const app = express();
 app.use(express.json());

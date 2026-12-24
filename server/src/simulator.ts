@@ -13,7 +13,7 @@ export const TEAMS = [
 ];
 
 const COLUMNS = `seq, game, innings, over_no AS "over", ball_no AS "ball",
-  batter, bowler, runs, extra_runs AS "extraRuns", extra, wicket`;
+  batter, bowler, runs, extra_runs AS "extraRuns", extra, wicket,commentary`;
 
 export async function ballsSince(since: number): Promise<Ball[]> {
   const { rows } = await db.query(

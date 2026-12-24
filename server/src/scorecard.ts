@@ -2,6 +2,7 @@ export type Ball = {
   seq: number; game: number; innings: number; over: number; ball: number;
   batter: string; bowler: string; runs: number; extraRuns: number;
   extra: "wide" | "noball" | null; wicket: boolean;
+  commentary?: string | null;
 };
 
 // Pass the balls of ONE innings

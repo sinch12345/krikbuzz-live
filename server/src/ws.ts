@@ -2,6 +2,7 @@ import type { Server } from "node:http";
 import { WebSocketServer, WebSocket } from "ws";
 import { MATCH_ID, events, ballsSince } from "./simulator.js";
 import type { Ball } from "./scorecard.js";
+import { viewers } from "./ai.js";
 
 // buffer holds live balls while a client is still catching up
 type Client = { ws: WebSocket; buffer: Ball[] | null; alive: boolean };
@@ -32,6 +33,13 @@ export function attachWebSocket(server: Server) {
     for (const c of clients) send(c.ws, message);
   });
 
+    for (const type of ["commentary", "chat"]) {
+    events.on(type, (data) => {
+      const message = JSON.stringify({ type, ...data });
+      for (const c of clients) send(c.ws, message);
+    });
+  }
+
   wss.on("connection", async (ws, req) => {
     const url = new URL(req.url!, "http://localhost");
     if (url.searchParams.get("matchId") !== MATCH_ID) {
@@ -44,7 +52,8 @@ export function attachWebSocket(server: Server) {
     // Join BEFORE reading the database, so no ball slips through the gap
     const client: Client = { ws, buffer: param === null ? null : [], alive: true };
     clients.add(client);
-    ws.on("close", () => clients.delete(client));
+        viewers.count++;
+    ws.on("close", () => { clients.delete(client); viewers.count--; });
     ws.on("error", () => ws.terminate());
     ws.on("pong", () => (client.alive = true));
 

@@ -45,4 +45,15 @@ export async function initDb() {
       UNIQUE (user_id, match_id, game, innings, over_no)
     )
   `);
+
+    await db.query("ALTER TABLE balls ADD COLUMN IF NOT EXISTS commentary TEXT");
+  await db.query(`
+    CREATE TABLE IF NOT EXISTS messages (
+      id SERIAL PRIMARY KEY,
+      match_id TEXT NOT NULL,
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      text TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    )
+  `);
 }
