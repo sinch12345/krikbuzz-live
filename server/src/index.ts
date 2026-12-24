@@ -3,6 +3,7 @@ import { initDb } from "./db.js";
 import { authRouter, requireAuth } from "./auth.js";
 import { matchRouter } from "./matches.js";
 import { startSimulator } from "./simulator.js";
+import { attachWebSocket } from "./ws.js";
 
 const app = express();
 app.use(express.json());
@@ -23,6 +24,7 @@ const onError: ErrorRequestHandler = (err, _req, res, _next) => {
 app.use(onError);
 
 await initDb();
-startSimulator();
 const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
+const server = app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
+attachWebSocket(server);
+startSimulator();
