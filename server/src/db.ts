@@ -14,4 +14,22 @@ export async function initDb() {
       role TEXT NOT NULL DEFAULT 'fan' CHECK (role IN ('fan', 'admin'))
     )
   `);
+
+    await db.query(`
+    CREATE TABLE IF NOT EXISTS balls (
+      match_id TEXT NOT NULL,
+      seq INTEGER NOT NULL,
+      game INTEGER NOT NULL,
+      innings INTEGER NOT NULL,
+      over_no INTEGER NOT NULL,
+      ball_no INTEGER NOT NULL,
+      batter TEXT NOT NULL,
+      bowler TEXT NOT NULL,
+      runs INTEGER NOT NULL,
+      extra_runs INTEGER NOT NULL,
+      extra TEXT,
+      wicket BOOLEAN NOT NULL,
+      PRIMARY KEY (match_id, seq)
+    )
+  `);
 }

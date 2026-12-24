@@ -1,6 +1,8 @@
 import express, { type ErrorRequestHandler } from "express";
 import { initDb } from "./db.js";
 import { authRouter, requireAuth } from "./auth.js";
+import { matchRouter } from "./matches.js";
+import { startSimulator } from "./simulator.js";
 
 const app = express();
 app.use(express.json());
@@ -9,6 +11,7 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 app.use("/api/auth", authRouter);
+app.use("/api/matches", matchRouter);
 app.get("/api/me", requireAuth, (_req, res) => {
   res.json(res.locals.user);
 });
@@ -20,5 +23,6 @@ const onError: ErrorRequestHandler = (err, _req, res, _next) => {
 app.use(onError);
 
 await initDb();
+startSimulator();
 const port = Number(process.env.PORT) || 3000;
 app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
