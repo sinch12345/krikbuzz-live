@@ -6,14 +6,26 @@ export type Ball = {
   extra: string | null; wicket: boolean; commentary?: string | null;
 };
 
+function saved(): Ball[] {
+  try {
+    return JSON.parse(localStorage.getItem("balls") ?? "[]");
+  } catch {
+    return [];
+  }
+}
+
 export function useMatch() {
-  const [balls, setBalls] = useState<Ball[]>([]);
-  const [lines, setLines] = useState<Record<number, string>>({});
+  const [balls, setBalls] = useState<Ball[]>(saved);
   const [online, setOnline] = useState(false);
+  const lines: Record<number, string> = {};
+
+  useEffect(() => {
+    try { localStorage.setItem("balls", JSON.stringify(balls)); } catch { /* storage full */ }
+  }, [balls]);
 
   useEffect(() => {
     let ws: WebSocket;
-    let last = 0;
+    let last = saved().at(-1)?.seq ?? 0;
     let stopped = false;
     let retry: number;
 
@@ -27,7 +39,9 @@ export function useMatch() {
           last = msg.seq;
           setBalls((old) => [...old, msg].slice(-800));
         }
-        if (msg.type === "commentary") setLines((old) => ({ ...old, [msg.seq]: msg.text }));
+        if (msg.type === "commentary") {
+          setBalls((old) => old.map((b) => (b.seq === msg.seq ? { ...b, commentary: msg.text } : b)));
+        }
       };
       ws.onclose = () => {
         setOnline(false);

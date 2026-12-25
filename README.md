@@ -7,6 +7,7 @@ A real-time cricket match centre with predictions, fan chat and AI.
 ## Features
 Live scoreboard and ball feed, over predictions, leaderboard, moderated chat,
 AI commentary and "Ask the match".
+Installable app with an offline scorecard.
 
 ## Stack
 TypeScript, Express, ws, PostgreSQL (Neon), React + Vite, Groq, Render.
