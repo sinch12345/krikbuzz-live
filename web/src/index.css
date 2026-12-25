@@ -31,3 +31,9 @@ button:disabled { opacity: 0.6; }
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 ol { padding-left: 20px; }
 .feed { padding-left: 0; }
+
+.tabs { max-width: 480px; margin: 12px auto 0; padding: 0 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.tabs button { background: #e9e0ff; color: var(--ink); padding: 10px 4px; }
+.tabs button[aria-pressed="true"] { background: var(--berry); color: #fff; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; }
