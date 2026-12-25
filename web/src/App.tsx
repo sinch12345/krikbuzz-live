@@ -4,8 +4,8 @@ import Live from "./Live";
 import Predict from "./Predict";
 import Chat from "./Chat";
 import Ask from "./Ask";
-import type { Session } from "./api";
 import Summary from "./Summary";
+import type { Session } from "./api";
 
 const TABS = [
   ["match", "🏏 Match"],
@@ -16,12 +16,14 @@ const TABS = [
 
 export default function App() {
   const [tab, setTab] = useState("match");
+  const [showLogin, setShowLogin] = useState(false);
   const [session, setSession] = useState<Session | null>(() =>
     JSON.parse(localStorage.getItem("session") ?? "null")
   );
 
   function change(next: Session | null) {
     setSession(next);
+    setShowLogin(false);
     if (next) localStorage.setItem("session", JSON.stringify(next));
     else localStorage.removeItem("session");
   }
@@ -31,22 +33,20 @@ export default function App() {
       <header>
         <h1>Krikbuzz Live</h1>
         <p>Watch the match, guess the next over, climb the leaderboard.</p>
+        {!session && (
+          <button className="cta" aria-expanded={showLogin} onClick={() => setShowLogin(!showLogin)}>
+            {showLogin ? "Close" : "Log in / Sign up"}
+          </button>
+        )}
       </header>
-      {session && <Account session={session} onChange={change} />}
+
+      {(session || showLogin || tab !== "match") && <Account session={session} onChange={change} />}
 
       <div hidden={tab !== "match"}>
         <Live />
         <Summary />
         <button className="cta" onClick={() => setTab("predict")}>🎯 Guess the next over and earn points</button>
       </div>
-
-      {!session && tab !== "match" && (
-        <>
-          <p className="hint">Log in or create a free account to join in.</p>
-          <Account session={session} onChange={change} />
-        </>
-      )}
-
       <div hidden={tab !== "predict"}>
         <p className="hint">How many runs will the next over bring? Right range: 10 points. One range away: 3 points.</p>
         <Predict session={session} />
