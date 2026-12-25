@@ -1,0 +1,5 @@
+.feed { list-style: none; padding: 0; display: grid; gap: 8px; }
+.feed li { display: flex; gap: 12px; background: #fff; border-radius: 18px; padding: 12px; }
+.dot { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #e9e0ff; font-weight: 700; }
+.r4, .r6 { background: #d8f3e3; }
+.rW { background: #c2255c; color: #fff; }

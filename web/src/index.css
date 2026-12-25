@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito:wght@400;700&display=swap");
+
+:root {
+  --bg: #f7f3ff;
+  --ink: #2e2246;
+  --mint: #d8f3e3;
+  --peach: #ffe1d2;
+  --berry: #c2255c;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: Nunito, sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: 20px 16px; display: grid; gap: 14px; }
+h1, h2, .score { font-family: "Bricolage Grotesque", sans-serif; }
+h1 { color: var(--berry); }
+h2 { font-size: 1.1rem; }
+.card { background: var(--mint); border-radius: 24px; padding: 20px; }
+.card:nth-of-type(2) { background: var(--peach); }
+.score { font-size: 3.5rem; font-weight: 800; line-height: 1.1; }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+
+.account { max-width: 480px; margin: 0 auto; padding: 16px 16px 0; display: grid; gap: 10px; }
+label { display: grid; gap: 4px; font-weight: 700; }
+input, button { font: inherit; padding: 12px 14px; border-radius: 14px; }
+input { border: 2px solid #cdbdf5; background: #fff; }
+button { border: 0; background: var(--berry); color: #fff; font-weight: 700; cursor: pointer; }
+button.link { background: none; color: var(--berry); }
+button:disabled { opacity: 0.6; }
