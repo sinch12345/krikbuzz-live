@@ -9,6 +9,7 @@ import "./predictions.js";
 import "./commentary.js";
 import "./chat.js";
 import "./ask.js";
+import "./summary.js";
 
 const app = express();
 app.use(express.json());

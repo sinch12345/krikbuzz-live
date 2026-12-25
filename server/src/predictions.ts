@@ -6,7 +6,7 @@ import { scorecard, type Ball } from "./scorecard.js";
 
 const BUCKETS = ["0-5", "6-10", "11+"];
 
-function inningsOver(balls: Ball[], innings: number) {
+export function inningsOver(balls: Ball[], innings: number) {
   const s = scorecard(balls.filter((b) => b.innings === innings));
   const first = scorecard(balls.filter((b) => b.innings === 1));
   return s.wickets >= 10 || s.legalBalls >= MAX_OVERS * 6 ||

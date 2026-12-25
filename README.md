@@ -39,7 +39,7 @@ of 2081 ms. This measures spread, not full server-to-client delay.
   Exact range: 10 points. Neighbouring range: 3.
 
 ## Limitations
-- One server instance (no Redis yet) and no innings summary.
+- One server instance (no Redis yet).
 - AI commentary is capped per day, with template lines as fallback.
 - If the AI is unavailable, chat moderation uses only a word list.
 - Old demo matches are deleted to save storage.

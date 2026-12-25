@@ -5,6 +5,7 @@ import Predict from "./Predict";
 import Chat from "./Chat";
 import Ask from "./Ask";
 import type { Session } from "./api";
+import Summary from "./Summary";
 
 const TABS = [
   ["match", "🏏 Match"],
@@ -35,6 +36,7 @@ export default function App() {
 
       <div hidden={tab !== "match"}>
         <Live />
+        <Summary />
         <button className="cta" onClick={() => setTab("predict")}>🎯 Guess the next over and earn points</button>
       </div>
 
