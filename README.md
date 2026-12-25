@@ -43,6 +43,7 @@ of 2081 ms. This measures spread, not full server-to-client delay.
 - AI commentary is capped per day, with template lines as fallback.
 - If the AI is unavailable, chat moderation uses only a word list.
 - Old demo matches are deleted to save storage.
+- To stay within free AI limits, only some balls get AI commentary.
 
 ## At 100,000 fans
 1. Polling breaks first: every open app asks for predictions every 3 seconds,

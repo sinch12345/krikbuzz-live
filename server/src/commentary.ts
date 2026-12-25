@@ -4,7 +4,8 @@ import { MATCH_ID, events } from "./simulator.js";
 import type { Ball } from "./scorecard.js";
 
 const LIMIT = Number(process.env.AI_DAILY_LIMIT) || 500;
-let day = "", used = 0;
+const GAP_MS = 6000;
+let day = "", used = 0, lastCall = 0;
 
 function template(b: Ball) {
   const who = `${b.bowler} to ${b.batter}`;
@@ -19,19 +20,18 @@ function template(b: Ball) {
 async function aiLine(b: Ball) {
   const today = new Date().toISOString().slice(0, 10);
   if (today !== day) { day = today; used = 0; }
-  if (!viewers.count || used >= LIMIT) return null; // save quota
+  if (!viewers.count || used >= LIMIT || Date.now() - lastCall < GAP_MS) return null;
   used++;
+  lastCall = Date.now();
   const { batter, bowler, runs, extra, wicket } = b;
   const line = await llm(
     "Write one short, lively cricket commentary line using only this ball's data. Invent no scores, statistics, shot direction or fielders.",
     JSON.stringify({ batter, bowler, runs, extra, wicket })
   );
-  // Reject any number that isn't this ball's runs
   const safe = line && line.length < 200 && (line.match(/\d+/g) ?? []).every((n) => Number(n) === runs);
   return safe ? line : null;
 }
 
-// Runs after the ball is emitted, so the live feed never waits
 events.on("ball", async (b: Ball) => {
   try {
     const text = (await aiLine(b)) ?? template(b);
