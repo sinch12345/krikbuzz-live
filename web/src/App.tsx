@@ -2,6 +2,7 @@ import { useState } from "react";
 import Account from "./Account";
 import Live from "./Live";
 import type { Session } from "./api";
+import Predict from "./Predict";
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(() =>
@@ -17,6 +18,7 @@ export default function App() {
   return (
     <>
       <Account session={session} onChange={change} />
+      <Predict session={session} />
       <Live />
     </>
   );

@@ -26,3 +26,8 @@ input { border: 2px solid #cdbdf5; background: #fff; }
 button { border: 0; background: var(--berry); color: #fff; font-weight: 700; cursor: pointer; }
 button.link { background: none; color: var(--berry); }
 button:disabled { opacity: 0.6; }
+
+.panel { max-width: 448px; margin: 16px auto 0; padding: 18px; background: #e9e0ff; border-radius: 24px; display: grid; gap: 10px; width: calc(100% - 32px); }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+ol { padding-left: 20px; }
+.feed { padding-left: 0; }
