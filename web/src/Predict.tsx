@@ -7,6 +7,7 @@ type Row = { id: number; name: string; points: number };
 export default function Predict({ session }: { session: Session | null }) {
   const [next, setNext] = useState<Over | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
+  const [failed, setFailed] = useState(false);
   const [note, setNote] = useState({ key: "", text: "" });
 
   useEffect(() => {
@@ -14,8 +15,10 @@ export default function Predict({ session }: { session: Session | null }) {
       try {
         setNext(await api("/matches/demo/next-over"));
         setRows((await api("/matches/demo/leaderboard")).leaderboard);
+        setFailed(false);
       } catch {
         setNext(null);
+        setFailed(true);
       }
     };
     load();
@@ -38,6 +41,7 @@ export default function Predict({ session }: { session: Session | null }) {
 
   return (
     <div className="panel">
+      {failed && <p role="alert">Can't load predictions. Trying again.</p>}
       <h2>{next ? `Runs in over ${next.over + 1}, innings ${next.innings}?` : "Loading predictions…"}</h2>
       {session ? (
         <div className="choices">
@@ -51,7 +55,7 @@ export default function Predict({ session }: { session: Session | null }) {
       <p role="status">{note.key === key ? note.text : ""}</p>
 
       <h2>Leaderboard</h2>
-      {!rows.length && <p>No predictions yet. Be the first.</p>}
+      {!rows.length && !failed && <p>No predictions yet. Be the first.</p>}
       <ol>
         {rows.map((r) => (
           <li key={r.id}>{r.name}: <strong>{r.points} points</strong></li>
